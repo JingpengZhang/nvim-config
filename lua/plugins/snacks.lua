@@ -96,6 +96,14 @@ local logs = {
 ██║╚██╗██║██╔══╝  ██║   ██║╚██╗ ██╔╝██║██║╚██╔╝██║
 ██║ ╚████║███████╗╚██████╔╝ ╚████╔╝ ██║██║ ╚═╝ ██║
 ╚═╝  ╚═══╝╚══════╝ ╚═════╝   ╚═══╝  ╚═╝╚═╝     ╚═╝]],
+  h = {
+    [[_____________________ _______    ________ ]],
+    [[\______   \_   _____/ \      \  /  _____/ ]],
+    [[ |     ___/|    __)_  /   |   \/   \  ___ ]],
+    [[ |    |    |        \/    |    \    \_\  \]],
+    [[ |____|   /_______  /\____|__  /\______  /]],
+    [[                  \/         \/        \/ ]],
+  },
 }
 
 return {
@@ -112,6 +120,9 @@ return {
   },
   opts = {
     scroll = { enabled = false },
+    notifier = {
+      position = "bottom-right",
+    },
     dashboard = {
       width = 40,
       row = nil, -- dashboard position. nil for center
@@ -143,7 +154,7 @@ return {
           { icon = " ", key = "q", desc = "Quit", action = ":qa" },
         },
         -- Used by the `header` section
-        header = logs.f,
+        header = logs.h,
       },
       -- item field formatters
       formats = {

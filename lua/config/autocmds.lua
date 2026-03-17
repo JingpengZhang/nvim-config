@@ -398,6 +398,43 @@ vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter", "FileType" }, {
   end,
 })
 
+-- 移动 lazy.nvim 进程窗口到右下角
+vim.api.nvim_create_autocmd("WinNew", {
+  group = lazy_group,
+  pattern = "*",
+  callback = function()
+    vim.schedule(function()
+      local wins = vim.api.nvim_list_wins()
+      for _, win in ipairs(wins) do
+        if vim.api.nvim_win_is_valid(win) then
+          local ok, config = pcall(vim.api.nvim_win_get_config, win)
+          if ok and config.relative ~= "" then
+            local buf = vim.api.nvim_win_get_buf(win)
+            local bufname = vim.api.nvim_buf_get_name(buf)
+            -- lazy.nvim 进程窗口的 buffer 名称为空或包含特定标记
+            if bufname == "" or bufname:match("lazy") then
+              local ft = vim.bo[buf].filetype
+              if ft == "" or ft == "lazy" then
+                local width = config.width or 40
+                local height = config.height or 10
+                local col = vim.o.columns - width - 2
+                local row = vim.o.lines - height - vim.o.cmdheight - 4
+                pcall(vim.api.nvim_win_set_config, win, {
+                  relative = "editor",
+                  width = width,
+                  height = height,
+                  col = col,
+                  row = row,
+                })
+              end
+            end
+          end
+        end
+      end
+    end)
+  end,
+})
+
 -- Mason 插件管理器窗口配置
 vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter", "FileType" }, {
   group = mason_group,
